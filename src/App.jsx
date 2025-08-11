@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router";
-import PlayPage from "./pages/Play";
-import MappingDashboard from "./pages/MappingDashboard"
+import Play from "./pages/Play";
+import Play2 from "./pages/Play2";
+import MappingDashboard from "./pages/MappingDashboard";
 
 import Sidebar from "./partials/Sidebar";
 import Header from "./partials/Header";
 
 import "./css/style.css";
-
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -32,7 +32,8 @@ function App() {
           <main className="grow">
             <Routes>
               <Route exact path="/" element={<MappingDashboard />} />
-              <Route path="/play" element={<PlayPage />} />
+              <Route path="/play" element={<Play />} />
+              <Route path="/play2" element={<Play2 />} />
             </Routes>
           </main>
 
