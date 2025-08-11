@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Fragment } from 'react';
 import {getAllProductIds, getMeasurementIds, getSampleIds} from '../services/mocked_database'
 import SingleSelector from './SingleSelector'
 
@@ -24,26 +24,26 @@ function SampleSelector() {
     
 
     return (
-        <div className="flex flex-col gap-4">
-            <label>Select Product:</label>
+        <Fragment>
+            <label>Product:</label>
             <SingleSelector
                 name="Product ID"
                 choices={productIdList}
                 selectedChoice={selectedProductId}
                 setSelectedChoice={setSelectedProductId}/>
-            <label>Select Sample:</label>
+            <label>Sample:</label>
             <SingleSelector
                 name="Sample ID"
                 choices={sampleIdList}
                 selectedChoice={selectedSampleId}
                 setSelectedChoice={setSelectedSampleId}/>
-            <label>Select Measurement:</label>
+            <label>Measurement:</label>
             <SingleSelector
                 name="Measurement ID"
                 choices={measurementIdList}
                 selectedChoice={selectedMeasurementId}
                 setSelectedChoice={setSelectedMeasurementId}/>
-        </div>);
+        </Fragment>);
 }
 
 export default SampleSelector;
