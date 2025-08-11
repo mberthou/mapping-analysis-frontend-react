@@ -4,6 +4,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import SampleSelector from "../components/SampleSelector"
 import SidebarLinkGroup from "./SidebarLinkGroup";
 import ImageLogo from "../images/wealthporn_8470ff.png";
+import DashboardSelector from "../components/DashboardSelector";
 
 function Sidebar({ sidebarOpen, setSidebarOpen, variant = "default" }) {
   const location = useLocation();
@@ -108,6 +109,7 @@ function Sidebar({ sidebarOpen, setSidebarOpen, variant = "default" }) {
         </div>
 
         <SampleSelector/>
+        <DashboardSelector/>
 
         {/* Links */}
         <div className="space-y-8">
