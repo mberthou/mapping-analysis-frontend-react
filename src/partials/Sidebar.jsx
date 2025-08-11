@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 
-import SampleSelector from "../components/SampleSelector"
+import SampleSelector from "../components/SampleSelector";
 import SidebarLinkGroup from "./SidebarLinkGroup";
-import ImageLogo from "../images/wealthporn_8470ff.png";
+import ImageLogo from "../images/sci_analysis_logo_01.png";
 
 function Sidebar({ sidebarOpen, setSidebarOpen, variant = "default" }) {
   const location = useLocation();
@@ -103,11 +103,11 @@ function Sidebar({ sidebarOpen, setSidebarOpen, variant = "default" }) {
             >
               <path d="M31.956 14.8C31.372 6.92 25.08.628 17.2.044V5.76a9.04 9.04 0 0 0 9.04 9.04h5.716ZM14.8 26.24v5.716C6.92 31.372.63 25.08.044 17.2H5.76a9.04 9.04 0 0 1 9.04 9.04Zm11.44-9.04h5.716c-.584 7.88-6.876 14.172-14.756 14.756V26.24a9.04 9.04 0 0 1 9.04-9.04ZM.044 14.8C.63 6.92 6.92.628 14.8.044V5.76a9.04 9.04 0 0 1-9.04 9.04H.044Z" />
             </svg> */}
-            <img src={ImageLogo} className="max-w-34" />
+            <img src={ImageLogo} className="max-w-44" />
           </NavLink>
         </div>
 
-        <SampleSelector/>
+        <SampleSelector />
 
         {/* Links */}
         <div className="space-y-8">
@@ -225,8 +225,7 @@ function Sidebar({ sidebarOpen, setSidebarOpen, variant = "default" }) {
                         </div>
                       </a>
                       <div className="lg:hidden lg:sidebar-expanded:block 2xl:block">
-                        <ul className={`pl-8 mt-1 ${!open && "hidden"}`}>
-                        </ul>
+                        <ul className={`pl-8 mt-1 ${!open && "hidden"}`}></ul>
                       </div>
                     </React.Fragment>
                   );
