@@ -1,8 +1,10 @@
 # Binning
 
-Binning is the process of categorizing/grouping individual items - into bins/categories/groups - based on certain criteria or rules.
+Binning is the process of categorizing/grouping individual items - into bins/categories/groups - based on certain criteria.
 
-## In the semiconductor context
+## In The Semiconductor Context
+
+Binning is done according to device data (measurement data).
 
 Each device (die, test element) is measured for parameters such as:
 
@@ -11,7 +13,7 @@ Each device (die, test element) is measured for parameters such as:
 - Breakdown voltage (`Vb`)
 - On-resistance (`Ron`)
 
-These measurements are compared against predefined thresholds or formulas. Each device is assigned to a bin (category) according to the results.
+Each device is assigned to a bin (category) according to the result of a formula that depends on these measurements.
 
 ## Example
 

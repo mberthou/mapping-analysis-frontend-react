@@ -1,23 +1,29 @@
 import React, { useState } from "react";
 
-export default function BinningData2_Table({ onApply }) {
+export default function BinningData_Table({ onApply }) {
   const [bins, setBins] = useState([
     {
       id: 1,
       name: "Class 1",
       formula: "1.0 < Vf < 1.3 and Ir <= 1e-6",
-      color: "#000000",
+      color: "#00AA00",
     },
     {
       id: 2,
       name: "Class 2",
       formula: "1.0 < Vf < 1.3 and Ir > 1e-6",
-      color: "#000000",
+      color: "#0000FF",
     },
     {
       id: 3,
       name: "Class 3",
       formula: "1.0 < Vf < 1.3 and Vb > 1000",
+      color: "#FFA500",
+    },
+    {
+      id: 4,
+      name: "Class 4",
+      formula: "other fallback expression",
       color: "#000000",
     },
   ]);
@@ -66,6 +72,7 @@ export default function BinningData2_Table({ onApply }) {
           <tr className="bg-blue-500 text-white">
             <th className="p-2 text-left">Bin Name (max 50)</th>
             <th className="p-2 text-left">Formula (max 255)</th>
+            <th className="p-2 text-left">Color</th>
             <th className="p-2"></th>
           </tr>
         </thead>
@@ -93,6 +100,16 @@ export default function BinningData2_Table({ onApply }) {
                 />
               </td>
               <td className="p-2">
+                <input
+                  type="color"
+                  value={bin.color}
+                  onChange={(e) =>
+                    handleChange(bin.id, "color", e.target.value)
+                  }
+                  className="w-10 h-10 p-0 border-none cursor-pointer"
+                />
+              </td>
+              <td className="p-2">
                 <button
                   onClick={() => deleteBin(bin.id)}
                   className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
@@ -116,6 +133,13 @@ export default function BinningData2_Table({ onApply }) {
                 type="text"
                 placeholder="Text"
                 className="border rounded px-2 py-1 w-full"
+              />
+            </td>
+            <td className="p-2">
+              <input
+                type="color"
+                defaultValue="#000000"
+                className="w-10 h-10 p-0 border-none cursor-pointer"
               />
             </td>
             <td className="p-2">

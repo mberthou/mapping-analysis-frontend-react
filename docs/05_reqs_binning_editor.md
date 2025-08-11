@@ -16,7 +16,7 @@ _Note: read previous doc pages if you do not understand the jargon._
 2. Apply these binning formulas to a sample of devices.
 3. Provide an editable **UI table** for bin definition.
 4. Delay binning until the user presses “Apply” (to optimize performance).
-5. Ensure a **non-invasive** UX – show this only on demand.
+5. Test this new feature independently
 
 ---
 
@@ -61,56 +61,32 @@ This JSON file `mapping1_10x10.json` contains measurement data for a wafer with 
 Table-style UI with:
 
 - 1 bin per row
-- Editable bin names - col 1, max 50 chars
-- Editable formulas - col 2, max 255 chars
-- Delete button - col 3
-- Dynamic row creation
-- Apply button - global to the table, to trigger binning
-- Hidden unless explicitly shown (read more in following section)
+- Title Row
+  - Editable Binning Name
+  - Apply button - global to the table, to trigger binning
+- Header Row
+  - Text "Bin Name" - Col 1
+  - Text "Formula" - Col 2
+  - Text "Bin Color" - Col 3
+  - No Text - Header Row, Col 4
+- Regular Rows
+  - Editable Bin Name - Regular Row, Col 1
+  - Editable Formula - Regular Row, Col 2
+  - Color Picker - Regular Row, Col 3
+  - Delete Button or Create Button - Regular Row, Col 4
 
 Enforces:
 
-- Min 2 bins
-- Max 10 bins
-- Default bin color = black (no bin matched or invalid formula)
-- Validation errors for empty or invalid formulas
-
-### "Hidden unless explicitly shown":
-
-The **binning UI (the whole table component)** should **not be visible by default**.
-
-Instead, the **user must deliberately open or activate it** — for example:
-
-- Clicking an **“Edit Binning”** button
-- Opening a **“Binning Settings”** tab or panel
-- Selecting a **menu option** like “Classify Devices”
-
-The idea is:
-
-- Don’t **interrupt the user** or display bin logic unless they **ask for it**
-- It behaves like a **config panel or modal** that opens **on demand**
-
-### UX Examples: Triggers to Show Binning UI
-
-| Pattern                          | Description                                                                 |
-| -------------------------------- | --------------------------------------------------------------------------- |
-| **Toolbar Button**               | A button in a toolbar: “⚙️ Binning Rules” or “🧮 Edit Classification”       |
-| **Dropdown Menu**                | Under “Actions” or “Settings” → an option like “Edit Binning”               |
-| **Context Menu**                 | Right-click on a wafer or data table → “Edit Binning Rules”                 |
-| **Sidebar Panel**                | Collapsible side panel with tabs (e.g., “Binning”, “Color Map”, etc.)       |
-| **Modal Dialog**                 | Clicking a button opens a modal with the full binning table                 |
-| **Floating Action Button (FAB)** | A floating “+” or gear icon that reveals binning options when clicked       |
-| **Keyboard Shortcut**            | e.g., `Ctrl+B` toggles binning editor                                       |
-| **First-Time Tip**               | A one-time tooltip or helper suggests: “Click here to define binning rules” |
-| **Inline Button Near Graph**     | A button near a color map or wafer view: “Edit Bins”                        |
-
-### Best Practice:
-
-Keep the binning UI:
-
-- **Hidden** by default
-- **Persistent** if the user opens it (until manually closed)
-- **Context-aware** (only show when viewing a wafer or device data)
+- Min 2 Bins.
+- Max 10 Bins.
+- Bin Name has maximum 50 chars.
+- Formula has maximum 255 chars.
+- Default bin color = black.
+  - Landing: before any "binning process" is done, all devices are black.
+  - After "Apply Binning": if nothing matches (i.e. no binning is valid), all devices are black.
+  - After "Apply Binning": each device gets assigned a color (a classification), all those who match nothing get assigned to black.
+- Error: an empty formula should raise an error message. TODO: error shown only when clicking "Apply Binning", right?
+- Error: an invalid formula should raise an error message. TODO: error shown only when clicking "Apply Binning", right?
 
 ---
 
@@ -147,9 +123,20 @@ Use Python’s `eval()` carefully inside a safe environment with guards against 
 
 ---
 
-## Next Steps
+## Binning Example Use Case
 
-If you're implementing this:
+Lets say a company sells the same device under 3 products, which are in reality 3 classes of quality defined by following criteria :
+
+- class 1 : 1.0V < Vf < 1.3V && Ir <= 1e-6A && Vb > 1200V && Ron < 10mOhm
+- class 2 : 1.0V < Vf < 1.3V, 1e-6A < Ir < 10e-6A && Vb > 1200V && Ron < 10mOhm
+- class 3 : 1.0V < Vf < 1.3V, 1e-6A < Ir < 10e-6A && Vb > 1000V && Ron < 10mOhm
+- class 4 : other devices
+
+Define this classification using the Binning Editor, and then use it to visualize the data (histogram, table, color map, etc.)
+
+---
+
+## Next Steps
 
 1. **Create a bin manager component** (React or other)
 2. **Set up a parser** to evaluate the formula strings
