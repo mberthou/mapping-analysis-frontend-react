@@ -2,6 +2,8 @@
 
 Welcome to SciAnalysis by OhmSolution, your cutting edge software development team.
 
+Ohm Solution is in the software-for-research space, with a focus on nanotechnology labs.
+
 ---
 
 ## Project Links
