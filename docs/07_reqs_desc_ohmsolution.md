@@ -1,4 +1,4 @@
-# Requirements For Ohm Solution Description
+# Requirements For: Description of Ohm Solution
 
 We need a company description that can be shared across social media.
 
@@ -32,9 +32,23 @@ Editeur, développeur et vendeur de logiciels clef en main à destination des la
 
 ### English Version
 
-Publisher, developer, and seller of turnkey software for laboratories and companies in the microelectronics sector:
+Publisher, developer, and seller of turnkey software for research labs and companies in the microelectronics sector:
 
 - Heavy client software developed in C++/Qt or C#/WPF, communicating with measurement instruments via GPIB, USB, or serial ports, primarily using the SCPI protocol.
 - End-to-end design and development of electronic test bench control software.
 - Drafting of specifications in collaboration with the client and preparing quotations for the complete development of custom software or for adapting software I distribute.
 - Licensed distribution of two specialized software products, along with their custom adaptations.
+
+## Draft
+
+Ohm Solution develops, publishes and sells turnkey software for research labs and companies in the microelectronics sector.
+
+We distribute two specialized software products:
+
+1.  Software for end-to-end design and development of electronic test bench control.
+
+2.  Heavy Client Software developed in C++/Qt or C#/WPF, communicating with measurement instruments via GPIB, USB, or serial ports, primarily using the SCPI protocol.
+
+Each software is distributed with the license relevant to the client's use case.
+
+We also provide customization services so that each client can tailor the software to its unique needs. When customizing our software to a client's requirements, we draft the specifications and prepare quotations in close collaboration with thesaid client.
