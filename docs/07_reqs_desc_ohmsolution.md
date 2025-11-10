@@ -7,6 +7,8 @@ Requirements:
 - Include keywords for SEO
 - Maximum ? characters
 
+TODO: Tu as les documents (slides, etc) que les commerciaux qui vendent ton software utilisent pour demarcher les boites et labos?
+
 ## Ohm Solution - Company Description V0.1 (GPT generated)
 
 Ohm Solution delivers advanced software development services tailored for research laboratories in the nanotechnology field. Leveraging deep expertise in the Python stack, JavaScript stack and modern data systems, we build precise, high-performance applications that streamline experimentation, data analysis, and collaboration. Our mission is to empower scientists with reliable digital tools that transform complex research into actionable breakthroughs.
