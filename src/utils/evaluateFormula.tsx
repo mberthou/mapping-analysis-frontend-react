@@ -21,20 +21,23 @@ jsep.addBinaryOp("or", 4);  // we'll treat as ||
  * @throws {Error} - If invalid syntax, disallowed identifier, or missing field
  * @returns {boolean}
  */
-export function evaluateFormula(formula, dev) {
-  let ast;
+export function evaluateFormula(formula: string, dev : Map<string, number>) 
+{
+  let ast : jsep.Expression;
   try {
     ast = jsep(formula);
-  } catch (e) {
+  } catch (e: any) {
     throw new Error(`Syntax error: ${e.message}`);
   }
 
-  function evalNode(node) {
+  function evalNode(node: jsep.Expression) {
     switch (node.type) {
-      case "BinaryExpression": {
+      case "BinaryExpression":
+      {
         const left = evalNode(node.left);
         const right = evalNode(node.right);
-        switch (node.operator) {
+        switch (node.operator)
+        {
           case "<": return left < right;
           case "<=": return left <= right;
           case ">": return left > right;
@@ -47,13 +50,15 @@ export function evaluateFormula(formula, dev) {
             throw new Error(`Unsupported operator: ${node.operator}`);
         }
       }
-      case "LogicalExpression": {
+      case "LogicalExpression":
+      {
         const left = evalNode(node.left);
         if (node.operator === "&&") return left && evalNode(node.right);
         if (node.operator === "||") return left || evalNode(node.right);
         throw new Error(`Unsupported logical operator: ${node.operator}`);
       }
-      case "Identifier": {
+      case "Identifier": 
+      {
         if (!(node.name in ALLOWED_NAMES)) {
           throw new Error(`Use of name '${node.name}' not allowed`);
         }
@@ -66,7 +71,8 @@ export function evaluateFormula(formula, dev) {
       }
       case "Literal":
         return node.value;
-      case "UnaryExpression": {
+      case "UnaryExpression":
+      {
         const arg = evalNode(node.argument);
         switch (node.operator) {
           case "+": return +arg;
