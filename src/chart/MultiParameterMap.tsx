@@ -2,7 +2,7 @@ import * as d3 from "d3"; // we will need d3.js
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Overlay from "../components/Overlay";
 import BinningData_Table from "./BinningData2_Table";
-import { BinType } from "./BinningData2_Table";
+import { BinType } from "../utils/binning";
 import { evaluateFormula } from "../utils/evaluateFormula";
 
 const MARGIN = { top: 10, right: 10, bottom: 30, left: 30 };
@@ -13,9 +13,8 @@ type MultiParameterMapProps = {
   data: Map<number, Map<number, Map<string, number>>>; // x, y, param, value
 };
 
-function GetBin(cellData : Map<string, number>, ibins: BinType[])
+function GetBin(cellData : Map<string, number>, ibins: BinType[]): {name:string, color:string}
 {
-  let assigned = false;
   for (const bin of ibins)
   {
     try
@@ -35,8 +34,11 @@ function GetBin(cellData : Map<string, number>, ibins: BinType[])
 }
 
 export const MultiParameterMap = ({ width, height, data }: MultiParameterMapProps) => {
-  try {
-    let bins : BinType[] = [];
+    const [bins, setBins] = useState<BinType[]>([
+        { id: 1, name: "Bin 1", formula: "p1 > 10", color: "#ff0000" },
+        { id: 2, name: "Bin 2", formula: "p2 > 10", color: "#00ff00" },
+    ]);
+
     console.info("draw heat map");
     // console.info(data)
     if(data == null || data.size < 1)
@@ -50,16 +52,18 @@ export const MultiParameterMap = ({ width, height, data }: MultiParameterMapProp
     const boundsWidth = width - MARGIN.right - MARGIN.left;
     const boundsHeight = height - MARGIN.top - MARGIN.bottom;
 
-    data.keys()
-
-    function getYValues(): Set<number>
-    {
-      return new Set<number>(Array.from(data.values()).flatMap(yMap => Array.from(yMap.keys())));
-    }
+    const allYGroups = useMemo(() => {
+        const yValues = new Set<number>();
+        data.forEach(col => {
+            col.forEach((_, yKey) => {
+                yValues.add(yKey);
+            });
+        });
+        return [...yValues].sort((a,b) => a-b).map(y => y.toString());
+    }, [data]);
 
     // groups
-    const allXGroups = useMemo(() => [...new Set(data.keys())].sort().map(x => x.toString()), [data]);
-    const allYGroups = useMemo(() => [...getYValues()].sort().map(y => y.toString()), [data]);
+    const allXGroups = useMemo(() => [...new Set(data.keys())].sort((a,b) => a-b).map(x => x.toString()), [data]);
 
     // x and y scales
     const xScale = useMemo(() => {
@@ -167,14 +171,8 @@ export const MultiParameterMap = ({ width, height, data }: MultiParameterMapProp
         </div>
         <button onClick={toggleOverlay}>Open</button>
         <Overlay isOpen={isOverlayOpen} onClose={toggleOverlay}>
-          <BinningData_Table iBins={bins}/>
+          <BinningData_Table bins={bins} setBins={setBins} />
         </Overlay>
       </div>
     );
-  }
-  catch(err: any)
-  {
-    console.error(err.message);
-    return null;
-  }
 };

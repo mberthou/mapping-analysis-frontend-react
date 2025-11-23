@@ -1,9 +1,12 @@
-import React, { useState } from "react";
+import React from "react";
+import { BinType } from "../utils/binning";
 
-export type BinType = {id: number; name: string; formula: string; color: string};
+type BinningDataTableProps = {
+    bins: BinType[];
+    setBins: React.Dispatch<React.SetStateAction<BinType[]>>;
+}
 
-export default function BinningData_Table( {iBins} ) {
-  const [bins, setBins] = useState(iBins);
+export default function BinningData_Table( {bins, setBins} : BinningDataTableProps) {
 
   const handleChange = (id: number, field: string, value: string) => {
     setBins(bins.map((b) => (b.id === id ? { ...b, [field]: value } : b)));
@@ -24,10 +27,6 @@ export default function BinningData_Table( {iBins} ) {
     }
   };
 
-  const applyBins = () => {
-    iBins = bins;
-  };
-
   return (
     <div className="p-4 bg-white rounded-lg shadow">
       <div className="flex items-center mb-4">
@@ -36,12 +35,6 @@ export default function BinningData_Table( {iBins} ) {
           placeholder="Binning Name"
           className="border rounded px-3 py-2 w-1/3 mr-4"
         />
-        <button
-          onClick={applyBins}
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-        >
-          ⟳ Apply Binning
-        </button>
       </div>
 
       <table className="w-full border-collapse">
