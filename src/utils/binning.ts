@@ -1,6 +1,5 @@
 import { evaluateFormula } from "./evaluateFormula";
-
-export type BinType = {id: number; name: string; formula: string; color: string};
+import { BinType } from "../types/binning";
 
 export function getBin(cellData: Map<string, number>, bins: BinType[]): { name: string; color: string } {
     const foundBin = bins.find(bin => {

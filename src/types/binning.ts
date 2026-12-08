@@ -1,0 +1,1 @@
+export type BinType = {id: number; name: string; formula: string; color: string};

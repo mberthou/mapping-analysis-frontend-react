@@ -1,10 +1,11 @@
 import * as d3 from 'd3';
-import React, { useRef, useEffect } from 'react'
+import { useRef, useEffect } from 'react';
+import { SingleParameterBarChartData } from '../types/singleParameterMapData';
 
 type BarplotProps = {
   width: number;
   height: number;
-  data: { name: string; value: number }[];
+  data: SingleParameterBarChartData;
 };
 
 export const D3Barplot = ({ width, height, data }: BarplotProps) => {
@@ -45,7 +46,7 @@ export const D3Barplot = ({ width, height, data }: BarplotProps) => {
 
               // Add Y axis
               var y_axis = d3.scaleLinear()
-                .domain([0, d3.max(data, (d) => d.value)])
+                .domain([0, d3.max(data, (d : {name: string, value: number}) => d.value)])
                 .range([canvas_height, 0]);
               svg.append("g")
                 .call(d3.axisLeft(y_axis));
@@ -55,10 +56,10 @@ export const D3Barplot = ({ width, height, data }: BarplotProps) => {
                 .data(data)
                 .enter()
                 .append("rect")
-                  .attr("x", function(d) { return x_axis(d.name); })
-                  .attr("y", function(d) { return y_axis(d.value); })
+                  .attr("x", function(d : {name: string, value: number}) { return x_axis(d.name); })
+                  .attr("y", function(d: {name: string, value: number}) { return y_axis(d.value); })
                   .attr("width", x_axis.bandwidth())
-                  .attr("height", function(d) { return canvas_height - y_axis(d.value); })
+                  .attr("height", function(d: {name: string, value: number}) { return canvas_height - y_axis(d.value); })
                   .attr("fill", "#69b3a2");
             }
       },

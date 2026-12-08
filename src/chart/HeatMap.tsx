@@ -1,14 +1,22 @@
 import * as d3 from "d3"; // we will need d3.js
 import { useEffect, useMemo, useRef } from 'react';
+import { SingleParameterMapData } from "../types/singleParameterMapData";
 
 const MARGIN = { top: 10, right: 10, bottom: 30, left: 30 };
 
 type HeatmapProps = {
   width: number;
   height: number;
-  data: { x: number; y: number; value: number }[];
+  data: SingleParameterMapData;
 };
 
+/**
+ * 
+ * @param width type:number. pixel width of the heatmap. 
+ * @param height type:number. pixelheight of the heatmap.
+ * @param data data to be displayed in the heatmap. type: SingleParameterMapData
+ * @returns heatmap representation of the data
+ */
 export const Heatmap = ({ width, height, data }: HeatmapProps) => {
   try {
     console.info("draw heat map");
@@ -25,8 +33,8 @@ export const Heatmap = ({ width, height, data }: HeatmapProps) => {
     const boundsHeight = height - MARGIN.top - MARGIN.bottom;
 
     // groups
-    const allXGroups = useMemo(() => [...new Set(data.map((d) => d.x))].sort().map(x => x.toString()), [data]);
-    const allYGroups = useMemo(() => [...new Set(data.map((d) => d.y))].sort().map(y => y.toString()), [data]);
+    const allXGroups = useMemo(() => [...new Set(data.map(d => d.x))].sort( (a, b) => a-b).map(x => x.toString()), [data]);
+    const allYGroups = useMemo(() => [...new Set(data.map(d => d.y))].sort( (a, b) => a-b ).map(y => y.toString()), [data]);
 
     // x and y scales
     const xScale = useMemo(() => {
@@ -139,7 +147,7 @@ export const Heatmap = ({ width, height, data }: HeatmapProps) => {
       </div>
     );
   }
-  catch(err)
+  catch(err: any)
   {
     console.error(err.message);
     return null;

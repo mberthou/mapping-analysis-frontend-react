@@ -1,6 +1,7 @@
 {
-    "Product": "product_1",
-    "Sample": "sample_1",
+    "Id": "95f1c688-524e-4f00-9c84-3b31aaf5a04f",
+    "ProductId": "product_1",
+    "SampleId": "sample_1",
     "MeasurementId": "measurement_1",
     "Content": {
         "NOSitesX": 10,

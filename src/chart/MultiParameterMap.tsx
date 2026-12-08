@@ -1,49 +1,27 @@
 import * as d3 from "d3"; // we will need d3.js
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Overlay from "../components/Overlay";
+import Overlay from "../components/Overlay.js";
 import BinningData_Table from "./BinningData2_Table";
-import { BinType } from "../utils/binning";
-import { evaluateFormula } from "../utils/evaluateFormula";
+import { getBin} from "../utils/binning";
+import { BinType } from "../types/binning";
+import { ParameterMapData } from "../types/ParameterMapData";
 
 const MARGIN = { top: 10, right: 10, bottom: 30, left: 30 };
 
 type MultiParameterMapProps = {
   width: number;
   height: number;
-  data: Map<number, Map<number, Map<string, number>>>; // x, y, param, value
+  data: ParameterMapData; // x, y, param, value
+  bins: BinType[];
+  setBins: (bins: BinType[]) => void;
 };
 
-function GetBin(cellData : Map<string, number>, ibins: BinType[]): {name:string, color:string}
-{
-  for (const bin of ibins)
-  {
-    try
-    {
-      if (evaluateFormula(bin.formula, cellData))
-      {
-        return {name : bin.name, color: bin.color || "#000000"};
-      }
-    }
-    catch (err: any)
-    {
-      console.warn(`Bin ${bin.name} with formula ${bin.formula} error: ${err.message}`);
-    }
-  }
-
-  return {name : "", color: "#000000"};
-}
-
-export const MultiParameterMap = ({ width, height, data }: MultiParameterMapProps) => {
-    const [bins, setBins] = useState<BinType[]>([
-        { id: 1, name: "Bin 1", formula: "p1 > 10", color: "#ff0000" },
-        { id: 2, name: "Bin 2", formula: "p2 > 10", color: "#00ff00" },
-    ]);
-
-    console.info("draw heat map");
+export const MultiParameterMap = ({ width, height, data, bins, setBins }: MultiParameterMapProps) => {
+    console.info("draw multi parameter heat map");
     // console.info(data)
     if(data == null || data.size < 1)
     {
-      console.info("abort draw heat map");
+      console.info("aborting : no data to draw multi parameter heat map");
       return null;
     }
 
@@ -59,11 +37,11 @@ export const MultiParameterMap = ({ width, height, data }: MultiParameterMapProp
                 yValues.add(yKey);
             });
         });
-        return [...yValues].sort((a,b) => a-b).map(y => y.toString());
+        return [...yValues].map(y => y.toString());
     }, [data]);
 
     // groups
-    const allXGroups = useMemo(() => [...new Set(data.keys())].sort((a,b) => a-b).map(x => x.toString()), [data]);
+    const allXGroups = useMemo(() => [...new Set(data.keys())].map(x => x.toString()), [data]);
 
     // x and y scales
     const xScale = useMemo(() => {
@@ -129,7 +107,7 @@ export const MultiParameterMap = ({ width, height, data }: MultiParameterMapProp
           const y = yScale(yKey.toString());
           if (x === undefined || y === undefined) return;
 
-          context.fillStyle = GetBin(cell, bins).color;
+          context.fillStyle = getBin(cell, bins).color;
           context.strokeStyle = 'white';
           context.lineWidth = 1;
           context.fillRect(
